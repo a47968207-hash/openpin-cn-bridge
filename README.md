@@ -44,6 +44,10 @@ python3 openpin_cn_bridge.py login --region cn
 | **排查为什么搜不到蓝牙或一直提示配对失败** | `python3 openpin_cn_bridge.py doctor` |
 | **手机 Plaud App 先绑过设备，提示 `paired with another app`** | ① 先在**手机 Plaud App 内点「解绑设备」**并**关闭手机蓝牙** → ② 运行 `python3 openpin_cn_bridge.py prepare-rebind --restart` → ③ 在 `Open Pin` 点 `Connect` |
 | **未来 `Open Pin` 官方原生合并国行支持后卸载本桥接器** | `python3 openpin_cn_bridge.py uninstall` |
+| **为 `OpenPin` 源码一键打上全界面简体中文 + 原生国行区服补丁** | `python3 apply_zh_patch.py /path/to/OpenPin` |
+
+### 全界面简体中文与中英实时切换补丁 (`i18n/i18n-zh.js`)
+仓库内置了覆盖 `Open Pin` 全界面（主视图、设备实时状态与 Apple「查找」开关、音频裁剪器、五大设置标签页、蓝牙连接自检排障向导、动态 Toast 提示）的简体中文语言包 [`i18n/i18n-zh.js`](i18n/i18n-zh.js)，并在「设置 → 通用设置 → 界面显示语言」中提供 **简体中文 / English** 免重启实时切换，同时在「账号与存储」中内置国行 `web.plaud.cn` / 国际服 `web.plaud.ai` 区服切换下拉框。
 
 ### 特别提醒：手机官方 App 与 `Open Pin` 的硬件公钥互斥机制
 `NotePin S` 同一时刻只保存**最后一次配对客户端写入的加密公钥**，且蓝牙同一时刻只响应一个主机：
