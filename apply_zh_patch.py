@@ -88,6 +88,30 @@ def apply_patch(repo_dir: Path) -> None:
         '"schemes": ["plaud", "plaud-cn"]',
     )
 
+    # 3. device.py: prevent concurrent connect_device calls (bgDevicePoll vs manual Scan) from killing a fresh link
+    device_py = repo_dir / "app" / "state" / "device.py"
+    patch_file_once(
+        device_py,
+        "reusing active verified connection",
+        'async def connect_device(address=None):\n    """Connect to device, perform handshake, return status."""\n\n    # Clean up any stale connection first',
+        (
+            'async def connect_device(address=None):\n'
+            '    """Connect to device, perform handshake, return status."""\n\n'
+            '    if _device_state.get("connected") and _device_state.get("client"):\n'
+            '        try:\n'
+            '            if await verify_connection():\n'
+            '                logging.info("[BLE] connect_device: reusing active verified connection")\n'
+            '                return {\n'
+            '                    "connected": True,\n'
+            '                    "battery": _device_state.get("battery"),\n'
+            '                    "device_name": _device_state.get("device_name") or "Plaud NotePin S",\n'
+            '                }\n'
+            '        except Exception:\n'
+            '            pass\n\n'
+            '    # Clean up any stale connection first'
+        ),
+    )
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Apply Simplified Chinese UI & native China region support to OpenPin source")
