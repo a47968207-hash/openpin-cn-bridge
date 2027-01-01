@@ -77,6 +77,14 @@ flowchart LR
 python3 -m unittest discover -s tests -v
 ```
 
+---
+
+## 进阶配套方案：直连转写与 Obsidian 语音记忆库（[voice-memory](https://github.com/a47968207-hash/voice-memory)）
+
+完成首次国行配对、把硬件签名密钥存入 macOS 系统钥匙串后，如果你希望在 Apple Silicon Mac 本地离线完成**高准确度中文语音识别（`Qwen3-ASR-1.7B`）、说话人分离与声纹识别（`3D-Speaker CAM++`）、保留完整思考推导过程并同步至 Obsidian 双层知识库**，可以直接使用同作者开源的 **[voice-memory](https://github.com/a47968207-hash/voice-memory)**（已内置 `NotePin S` 蓝牙自动收音与 iPhone 语音备忘录双端汇总能力，无需同时常驻两个客户端）。
+
+- 更多配套工具（立项前竞品排雷 [idea-landscape](https://github.com/a47968207-hash/idea-landscape) · 方案跨模型核查 [gpt-review](https://github.com/a47968207-hash/gpt-review)）：见作者主页 **[a47968207-hash](https://github.com/a47968207-hash)**。
+
 ## License
 
 [MIT](LICENSE)
